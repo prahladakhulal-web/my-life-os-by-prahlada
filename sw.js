@@ -1,0 +1,8 @@
+const CACHE='my-life-os-studio-v8-1';
+const ROOT=new URL('./',self.registration.scope).href;
+const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','staff.html','qr.js'].map(x=>new URL(x,ROOT).href);
+const SDK='https://www.gstatic.com/firebasejs/13.4.0/';
+const sdkFiles=['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(x=>SDK+x);
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(assets);await Promise.all(sdkFiles.map(async u=>{try{await cache.add(new Request(u,{mode:'cors',credentials:'omit'}))}catch{}}));await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('my-life-os-studio-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET')return;const sdk=r.url.startsWith(SDK)&&u.pathname.endsWith('.js');const own=assets.includes(r.url);const nav=r.mode==='navigate'&&r.url.startsWith(ROOT)&&(u.pathname===new URL(ROOT).pathname||u.pathname===new URL('index.html',ROOT).pathname||u.pathname===new URL('staff.html',ROOT).pathname);if(!sdk&&!own&&!nav)return;event.respondWith((async()=>{const c=await caches.open(CACHE);const fallback=nav?new URL(u.pathname.endsWith('staff.html')?'staff.html':'index.html',ROOT).href:r.url;try{const response=await fetch(r);if(response.ok&&response.type!=='opaque')await c.put(fallback,response.clone());return response}catch{const saved=await c.match(fallback);return saved||Response.error()}})())});

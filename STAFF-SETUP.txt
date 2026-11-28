@@ -1,0 +1,21 @@
+OPTIONAL STAFF SETUP — skip until needed
+Owner features work with your already-published rules. Do not change rules just for V4.
+Only if you want a staff account:
+1. Firebase > Authentication > Users > Add user. Create a separate email/password.
+2. Copy its full UID. Do not share password or owner credentials.
+3. Firestore > Rules: replace existing text with firestore-staff.rules and Publish.
+   The owner still has existing access. Staff can read/create only their own intake
+   queue; no private owner record, profit, or other staff queue access. Staff cannot
+   edit or delete submissions. The owner may revoke the staff membership at any time.
+4. Owner app > More > Staff access. Enter staff UID and display name, Grant access.
+5. Staff opens the staff page on their own device:
+   https://prahladakhulal-web.github.io/my-life-os-by-prahlada/staff.html
+6. Staff submits a repair intake. Owner > Staff access > Refresh staff list > View
+   intake > Import customer job. This creates a customer record with a deterministic ID
+   to avoid duplicate imports. Owner enters costs, charge and status separately.
+7. Test authorization with dummy accounts/data before any customer information:
+   staff must NOT be able to read owner records or another staff queue. Revoke access
+   and verify new reads/writes are denied. Existing data cached by a device cannot be
+   remotely erased by revocation; use trusted devices only. Staff rules are untested
+   against the live Firebase project, and this is not a full POS permission system.
+
