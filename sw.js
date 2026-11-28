@@ -1,4 +1,4 @@
-const CACHE='my-life-os-studio-v8-2';
+const CACHE='my-life-os-studio-v8-4';
 const ROOT=new URL('./',self.registration.scope).href;
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','staff.html','qr.js'].map(x=>new URL(x,ROOT).href);
 const SDK='https://www.gstatic.com/firebasejs/13.4.0/';
